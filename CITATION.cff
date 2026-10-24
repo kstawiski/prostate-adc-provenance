@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Source-series and scaling discrepancies in stored prostate apparent diffusion coefficient measurements: analysis code"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-10-24
+repository-code: "https://github.com/kstawiski/prostate-adc-provenance"
+authors:
+  - family-names: Kordzińska-Stawiska
+    given-names: Magdalena
+  - family-names: Bianek-Bodzak
+    given-names: Agnieszka
+    orcid: "https://orcid.org/0000-0001-5573-9310"
+  - family-names: Wilmańska
+    given-names: Dagmara
+    orcid: "https://orcid.org/0009-0003-5167-0864"
+  - family-names: Podgórski
+    given-names: Michał
+    orcid: "https://orcid.org/0000-0003-4513-0602"
+  - family-names: Stawiski
+    given-names: Konrad
+    orcid: "https://orcid.org/0000-0002-6550-3384"
+  - family-names: Jobczyk
+    given-names: Mateusz
+    orcid: "https://orcid.org/0000-0001-8615-5940"

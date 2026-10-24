@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.nii
+*.nii.gz
+*.dcm
+*.xlsx
+*.tsv
+*.parquet
+results.json
