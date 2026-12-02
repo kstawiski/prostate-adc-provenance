@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Table S4 (revision 2, 2026-09-30): paired-source records for the 24 workflow-discordant examinations.
+"""Supplementary Table S4: paired-source records for the 24 workflow-discordant examinations.
 
 One row per examination with a different source series or disagreeing value and source records. Fields come from the stored
 original and re-execution records, the pair manifest (how the original series was identified), the second-reader candidate

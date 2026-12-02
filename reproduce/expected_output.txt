@@ -1,7 +1,7 @@
 Reproduction of primary results from Supplementary file 2 (aggregate output only)
-Input: Supplementary_file_2_Supplementary_Tables_S1-S13.xlsx  sheet 'Table S6': 82 examinations
-Seed 20260831; AUC bootstrap 50,000 pEPE-stratified draws; ICC bootstrap 10,000 valid participant draws
-Kinds: count = exact; rounded = computed value rounded half-up as reported; bootstrap = seed-dependent, tolerance ±0.01 (AUC) or ±0.03 (ICC)
+Input: Supplementary_file_2_Supplementary_Tables_S1-S20.xlsx  sheet 'Table S6': 82 examinations
+Seed 20260831; AUC bootstrap 50,000 pEPE-stratified draws; ICC bootstrap 10,000 valid participant draws; agreement bootstrap 10,000 examination draws
+Kinds: count = exact; rounded = computed value rounded half-up as reported; bootstrap = seed-dependent, tolerance ±0.01 (AUC), ±0.03 (ICC), or ±0.5 percentage points (agreement)
 
 A. p40 changed between the stored original and re-executed arm
   Quantity                                                           Computed           Expected  Kind                       Status
@@ -85,10 +85,10 @@ E. Measurement region
   Region Dice, unchanged, median                                        1.000              1.000  rounded                    match
     IQR lower                                                           1.000              1.000  rounded                    match
     IQR upper                                                           1.000              1.000  rounded                    match
-  Region Dice, different-source, median (Results)                        0.69               0.69  rounded                    match
+  Region Dice, different-source, median (two decimals)                   0.69               0.69  rounded                    match
     IQR lower                                                            0.59               0.59  rounded                    match
     IQR upper                                                            0.85               0.85  rounded                    match
-  Region Dice, different-source, median (Table 2)                       0.688              0.688  rounded                    match
+  Region Dice, different-source, median (three decimals)                0.688              0.688  rounded                    match
     IQR lower                                                           0.591              0.591  rounded                    match
     IQR upper                                                           0.847              0.847  rounded                    match
   Region volume ratio, different-source, median                         0.997              0.997  rounded                    match
@@ -148,14 +148,168 @@ I. Paired versus unpaired pEPE rate (cohort totals from Table S5)
   Difference, unpaired minus paired, percentage points                   12.7               12.7  rounded                    match
     Newcombe 95% CI lower                                                -9.8               -9.8  rounded                    match
     Newcombe 95% CI upper                                                36.4               36.4  rounded                    match
-    Fisher exact p, two-sided                                            0.41               0.41  rounded                    match
+
+J. Agreement per examination (Table 2)
+  Quantity                                                           Computed           Expected  Kind                       Status
+  unchanged: Examinations                                                  58                 58  count                      match
+  unchanged: p40 changed                                                 0/58               0/58  count                      match
+  unchanged: p40 changed, Wilson 95% CI lower, %                          0.0                0.0  rounded                    match
+  unchanged: p40 changed, Wilson 95% CI upper, %                          6.2                6.2  rounded                    match
+  unchanged: p40 increases                                                  0                  0  count                      match
+  unchanged: p40 decreases                                                  0                  0  count                      match
+  unchanged: p40 bias, %                                                  0.0                0.0  rounded                    match
+  unchanged: p40 lower limit of agreement, %                              0.0                0.0  rounded                    match
+  unchanged: p40 upper limit of agreement, %                              0.0                0.0  rounded                    match
+  unchanged: Within-examination CV, %                                     0.0                0.0  rounded                    match
+  unchanged: Absolute relative difference > 5%                              0                  0  count                      match
+  unchanged: Absolute relative difference > 10%                             0                  0  count                      match
+  unchanged: Absolute relative difference > 20%                             0                  0  count                      match
+  unchanged: Whole-gland median changed                                  0/58               0/58  count                      match
+  unchanged: Whole-gland median bias, %                                   0.0                0.0  rounded                    match
+  different-source: Examinations                                           18                 18  count                      match
+  different-source: p40 changed                                         18/18              18/18  count                      match
+  different-source: p40 changed, Wilson 95% CI lower, %                  82.4               82.4  rounded                    match
+  different-source: p40 changed, Wilson 95% CI upper, %                 100.0              100.0  rounded                    match
+  different-source: p40 increases                                           8                  8  count                      match
+  different-source: p40 decreases                                          10                 10  count                      match
+  different-source: p40 bias, %                                           1.6                1.6  rounded                    match
+  different-source: Bias 95% CI lower, %                                 -7.5               -7.5  rounded                    match
+  different-source: Bias 95% CI upper, %                                 11.6               11.6  rounded                    match
+  different-source: p40 lower limit of agreement, %                     -29.8              -29.8  rounded                    match
+  different-source: Lower limit 95% CI lower, %                         -40.3              -40.3  rounded                    match
+  different-source: Lower limit 95% CI upper, %                         -17.3              -17.3  rounded                    match
+  different-source: p40 upper limit of agreement, %                      47.1               47.1  rounded                    match
+  different-source: Upper limit 95% CI lower, %                          24.9               24.9  rounded                    match
+  different-source: Upper limit 95% CI upper, %                          73.2               73.2  rounded                    match
+  different-source: Within-examination CV, %                             13.1               13.1  rounded                    match
+  different-source: Within-examination CV 95% CI lower, %               8.035                8.0  bootstrap, seed-dependent  within ±0.5
+  different-source: Within-examination CV 95% CI upper, %              17.742               17.8  bootstrap, seed-dependent  within ±0.5
+  different-source: Changed p40, absolute relative median…               13.4               13.4  rounded                    match
+  different-source: Changed p40, absolute relative Q1, %                  5.8                5.8  rounded                    match
+  different-source: Changed p40, absolute relative Q3, %                 17.7               17.7  rounded                    match
+  different-source: Changed p40, absolute median, µm²/s                   141                141  rounded                    match
+  different-source: Changed p40, absolute minimum, µm²/s                    6                  6  rounded                    match
+  different-source: Changed p40, absolute maximum, µm²/s                  456                456  rounded                    match
+  different-source: Absolute relative difference > 5%                      15                 15  count                      match
+  different-source: Absolute relative difference > 10%                     11                 11  count                      match
+  different-source: Absolute relative difference > 20%                      3                  3  count                      match
+  different-source: p40 ICC(A,1)                                         0.50               0.50  rounded                    match
+  different-source: p40 ICC(A,1) 95% CI lower                          -0.074              -0.08  bootstrap, seed-dependent  within ±0.03
+  different-source: p40 ICC(A,1) 95% CI upper                           0.811               0.81  bootstrap, seed-dependent  within ±0.03
+  different-source: Whole-gland median changed                          18/18              18/18  count                      match
+  different-source: Whole-gland median bias, %                            2.7                2.7  rounded                    match
+  different-source: Whole-gland median lower limit, %                   -24.6              -24.6  rounded                    match
+  different-source: Whole-gland median upper limit, %                    39.9               39.9  rounded                    match
+  different-source: Whole-gland median ICC(A,1)                          0.25               0.25  rounded                    match
+  different-source: Whole-gland median ICC(A,1) 95% CI lo…             -0.391              -0.39  bootstrap, seed-dependent  within ±0.03
+  different-source: Whole-gland median ICC(A,1) 95% CI up…              0.704               0.70  bootstrap, seed-dependent  within ±0.03
+  disagreeing-record: Examinations                                          6                  6  count                      match
+  disagreeing-record: p40 changed                                         5/6                5/6  count                      match
+  disagreeing-record: p40 changed, Wilson 95% CI lower, %                43.6               43.6  rounded                    match
+  disagreeing-record: p40 changed, Wilson 95% CI upper, %                97.0               97.0  rounded                    match
+  disagreeing-record: p40 increases                                         5                  5  count                      match
+  disagreeing-record: p40 decreases                                         0                  0  count                      match
+  disagreeing-record: p40 bias, %                                         1.1                1.1  rounded                    match
+  disagreeing-record: Bias 95% CI lower, %                                0.0               -0.0  rounded                    match
+  disagreeing-record: Bias 95% CI upper, %                                2.3                2.3  rounded                    match
+  disagreeing-record: p40 lower limit of agreement, %                    -1.0               -1.0  rounded                    match
+  disagreeing-record: Lower limit 95% CI lower, %                        -3.1               -3.1  rounded                    match
+  disagreeing-record: Lower limit 95% CI upper, %                         1.1                1.1  rounded                    match
+  disagreeing-record: p40 upper limit of agreement, %                     3.4                3.4  rounded                    match
+  disagreeing-record: Upper limit 95% CI lower, %                         1.2                1.2  rounded                    match
+  disagreeing-record: Upper limit 95% CI upper, %                         5.6                5.6  rounded                    match
+  disagreeing-record: Within-examination CV, %                            1.1                1.1  rounded                    match
+  disagreeing-record: Within-examination CV 95% CI lower,…              0.381                0.4  bootstrap, seed-dependent  within ±0.5
+  disagreeing-record: Within-examination CV 95% CI upper,…              1.560                1.6  bootstrap, seed-dependent  within ±0.5
+  disagreeing-record: Changed p40, absolute relative medi…                1.1                1.1  rounded                    match
+  disagreeing-record: Changed p40, absolute relative Q1, %                0.7                0.7  rounded                    match
+  disagreeing-record: Changed p40, absolute relative Q3, %                2.1                2.1  rounded                    match
+  disagreeing-record: Changed p40, absolute median, µm²/s                  14                 14  rounded                    match
+  disagreeing-record: Changed p40, absolute minimum, µm²/s                  2                  2  rounded                    match
+  disagreeing-record: Changed p40, absolute maximum, µm²/s                 31                 31  rounded                    match
+  disagreeing-record: Absolute relative difference > 5%                     0                  0  count                      match
+  disagreeing-record: Absolute relative difference > 10%                    0                  0  count                      match
+  disagreeing-record: Absolute relative difference > 20%                    0                  0  count                      match
+  disagreeing-record: Whole-gland median changed                          6/6                6/6  count                      match
+  disagreeing-record: Whole-gland median bias, %                          0.1                0.1  rounded                    match
+  disagreeing-record: Whole-gland median lower limit, %                  -0.9               -0.9  rounded                    match
+  disagreeing-record: Whole-gland median upper limit, %                   1.1                1.1  rounded                    match
+  all paired: Examinations                                                 82                 82  count                      match
+  all paired: p40 changed                                               23/82              23/82  count                      match
+  all paired: p40 changed, Wilson 95% CI lower, %                        19.5               19.5  rounded                    match
+  all paired: p40 changed, Wilson 95% CI upper, %                        38.6               38.6  rounded                    match
+  all paired: p40 increases                                                13                 13  count                      match
+  all paired: p40 decreases                                                10                 10  count                      match
+  all paired: p40 bias, %                                                 0.4                0.4  rounded                    match
+  all paired: Bias 95% CI lower, %                                     -1.426               -1.4  bootstrap, seed-dependent  within ±0.5
+  all paired: Bias 95% CI upper, %                                      2.341                2.4  bootstrap, seed-dependent  within ±0.5
+  all paired: p40 lower limit of agreement, %                           -15.3              -15.3  rounded                    match
+  all paired: Lower limit 95% CI lower, %                             -20.746              -20.7  bootstrap, seed-dependent  within ±0.5
+  all paired: Lower limit 95% CI upper, %                              -8.462               -8.4  bootstrap, seed-dependent  within ±0.5
+  all paired: p40 upper limit of agreement, %                            19.1               19.1  rounded                    match
+  all paired: Upper limit 95% CI lower, %                               9.844                9.9  bootstrap, seed-dependent  within ±0.5
+  all paired: Upper limit 95% CI upper, %                              28.099               28.3  bootstrap, seed-dependent  within ±0.5
+  all paired: Within-examination CV, %                                    6.1                6.1  rounded                    match
+  all paired: Within-examination CV 95% CI lower, %                     3.324                3.4  bootstrap, seed-dependent  within ±0.5
+  all paired: Within-examination CV 95% CI upper, %                     8.574                8.6  bootstrap, seed-dependent  within ±0.5
+  all paired: Changed p40, absolute relative median, %                    8.4                8.4  rounded                    match
+  all paired: Changed p40, absolute relative Q1, %                        2.5                2.5  rounded                    match
+  all paired: Changed p40, absolute relative Q3, %                       15.5               15.5  rounded                    match
+  all paired: Changed p40, absolute median, µm²/s                          91                 91  rounded                    match
+  all paired: Changed p40, absolute minimum, µm²/s                          2                  2  rounded                    match
+  all paired: Changed p40, absolute maximum, µm²/s                        456                456  rounded                    match
+  all paired: Absolute relative difference > 5%                            15                 15  count                      match
+  all paired: Absolute relative difference > 10%                           11                 11  count                      match
+  all paired: Absolute relative difference > 20%                            3                  3  count                      match
+  all paired: Whole-gland median changed                                24/82              24/82  count                      match
+  all paired: Whole-gland median bias, %                                  0.6                0.6  rounded                    match
+  all paired: Whole-gland median lower limit, %                         -12.8              -12.8  rounded                    match
+  all paired: Whole-gland median upper limit, %                          16.1               16.1  rounded                    match
+  Different-source exact sign test, p                                    0.81               0.81  rounded                    match
+
+K. Shift by type of difference (Table 3)
+  Quantity                                                           Computed           Expected  Kind                       Status
+  b-value basis: Examinations                                               7                  7  count                      match
+  b-value basis: p40 increases                                              7                  7  count                      match
+  b-value basis: p40 decreases                                              0                  0  count                      match
+  b-value basis: Geometric mean shift, %                                 21.3               21.3  rounded                    match
+  b-value basis: Geometric mean 95% CI lower, %                           8.5                8.5  rounded                    match
+  b-value basis: Geometric mean 95% CI upper, %                          35.6               35.6  rounded                    match
+  b-value basis: Smallest shift, %                                       13.1               13.1  rounded                    match
+  b-value basis: Largest shift, %                                        58.5               58.5  rounded                    match
+  Field of view: Examinations                                               8                  8  count                      match
+  Field of view: p40 increases                                              1                  1  count                      match
+  Field of view: p40 decreases                                              7                  7  count                      match
+  Field of view: Geometric mean shift, %                                -10.9              -10.9  rounded                    match
+  Field of view: Geometric mean 95% CI lower, %                         -21.0              -21.0  rounded                    match
+  Field of view: Geometric mean 95% CI upper, %                           0.6                0.6  rounded                    match
+  Field of view: Smallest shift, %                                      -32.6              -32.6  rounded                    match
+  Field of view: Largest shift, %                                         8.4                8.4  rounded                    match
+  Imaging plane: Examinations                                               2                  2  count                      match
+  Imaging plane: p40 increases                                              0                  0  count                      match
+  Imaging plane: p40 decreases                                              2                  2  count                      match
+  Imaging plane: Smallest shift, %                                       -7.7               -7.7  rounded                    match
+  Imaging plane: Largest shift, %                                        -1.7               -1.7  rounded                    match
+  Map origin: Examinations                                                  1                  1  count                      match
+  Map origin: p40 increases                                                 0                  0  count                      match
+  Map origin: p40 decreases                                                 1                  1  count                      match
+  Map origin: Smallest shift, %                                          -4.2               -4.2  rounded                    match
+  Map origin, same series: Examinations                                     6                  6  count                      match
+  Map origin, same series: p40 increases                                    5                  5  count                      match
+  Map origin, same series: p40 decreases                                    0                  0  count                      match
+  Map origin, same series: Geometric mean shift, %                        1.1                1.1  rounded                    match
+  Map origin, same series: Geometric mean 95% CI lower, %                 0.0               -0.0  rounded                    match
+  Map origin, same series: Geometric mean 95% CI upper, %                 2.3                2.3  rounded                    match
+  Map origin, same series: Smallest shift, %                              0.0                0.0  rounded                    match
+  Map origin, same series: Largest shift, %                               2.9                2.9  rounded                    match
+  b-value basis vs field of view, exact p                              0.0003             0.0003  rounded                    match
 
 Notes
   - disagree_signed: Signed relative change for the disagreeing-record state uses all 6 pairs; abs change uses the 5 changed.
   - icc_bootstrap: 10000 and 10000 valid participant-bootstrap draws for p40 and whole-gland median ICC(A,1).
-  - region_disagree: Table S6 marks region Dice as 'not comparable' for the six disagreeing-record examinations; Table 2 values for that state (recovered maps) are not reproducible from Table S6.
+  - region_disagree: Table S6 marks region Dice as 'not comparable' for the six disagreeing-record examinations; Supplementary Table S18 uses recovered maps for those region results.
   - ordering_transitions: {'incorrect->correct': 61, 'tie->correct': 0, 'correct->incorrect': 74, 'tie->incorrect': 1, 'correct->tie': 0, 'incorrect->tie': 0, 'unchanged': 1320}
   - pepe_unpaired_source: Unpaired counts derived from Table S5 cohort totals (100 examinations, 34 events) minus the Table S6 paired cohort (82, 26); not examination-level data.
 
-Deterministic items (count and rounded): 110/110 match
-Bootstrap bounds within tolerance (seed-dependent, not in exit status): 10/10
+Deterministic items (count and rounded): 242/242 match
+Bootstrap bounds within tolerance (seed-dependent, not in exit status): 26/26

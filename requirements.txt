@@ -12,5 +12,5 @@ SimpleITK
 matplotlib==3.10.8
 # Segmentation models run in separate environments
 # TotalSegmentator==2.12.0 (with dcm2niix)
-# monai and torch (MONAI prostate_mri_anatomy bundle v0.2.1)
+# monai and torch (MONAI prostate_mri_anatomy bundle v0.3.6)
 # nnunet v1, picai_baseline, picai_prep, report_guided_annotation (PI-CAI baseline ensemble)

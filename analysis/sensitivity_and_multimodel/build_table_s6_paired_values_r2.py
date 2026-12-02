@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Table S6 (revision 2, 2026-09-30): paired values for the 82 examinations with every value source separated.
+"""Supplementary Table S6: paired values for the 82 examinations with every value source separated.
 
 For p40 and the whole-gland median: the stored original record, the value re-derived from the archived original array, the value
 from the recovered original route (seven raw-route examinations, B16), the re-executed value as executed and in the corrected

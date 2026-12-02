@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
 
-# Graphical abstract for the European Journal of Radiology submission, revision 2 (2026-09-30). Re-executed values use
-# the coded DICOM real-world value mapping where present.
+# Graphical abstract. Re-executed values use the coded DICOM real-world value mapping where present.
 # Journal rule (Guide for Authors, 29.09.2026): at least 531 x 1328 pixels (h x w), readable at 5 x 13 cm.
 # The canvas is built at the exact print size (130 x 52 mm) with the house base size of 8 pt, so nothing is
 # shrunk after rendering. Left: every paired p40 value by workflow state, from the same data as Figure 3a.

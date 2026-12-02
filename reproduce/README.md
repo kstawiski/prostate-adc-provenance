@@ -1,44 +1,40 @@
-# Reproducing the primary results from Supplementary file 2
+# Reproducing the results from Supplementary file 2
 
-`reproduce_primary_results.py` recomputes the primary paired-measurement and pEPE discrimination results of *Source-series and scaling discrepancies in stored prostate apparent diffusion coefficient measurements* from the public, de-identified journal supplement. It then compares each value with the number reported in the manuscript.
+`reproduce_primary_results.py` recomputes agreement between stored and re-executed prostate ADC measurements per examination. It checks bias and limits of agreement in Table 2 and shifts by type of difference in Table 3 of *Source-series and scaling discrepancies in stored prostate apparent diffusion coefficient measurements*.
 
-## Input
+## Workbook
 
-The script needs only `Supplementary_file_2_Supplementary_Tables_S1-S13.xlsx`. It reads columns by header name from sheet `Table S6` (one row per paired examination, n = 82). It reads the cohort totals for the paired versus unpaired pEPE rate from the aggregate scenario rows of `Table S5`. The workbook is not included here.
+Use `Supplementary_file_2_Supplementary_Tables_S1-S20.xlsx` from the journal supplement.
 
-## What it reproduces
+| Sheet | Role |
+|---|---|
+| `Table S6` | Paired p40 and whole-gland median values in 82 examinations, with workflow states, region measurements and pEPE status |
+| `Table S15` | Type of difference for the 24 examinations with different series or map origins, joined to Table S6 by examination token |
+| `Table S5` | Cohort totals used to derive the pEPE rate among examinations without paired values |
 
-- p40 changed between the stored original and re-executed values: overall and by workflow state, with Wilson 95% CIs.
-- Among changed examinations: absolute relative and absolute change (median, IQR, range), direction, and counts above 5%, 10% and 20%.
-- Different-source pairs: signed and absolute relative change, and ICC(A,1) for p40 and the whole-gland median with participant-bootstrap 95% CIs.
-- Whole-gland median changed, overall and by workflow state.
-- Region identity (Dice = 1) in unchanged pairs, different-source Dice and volume ratio.
-- Archive verification counts for the stored original p40.
-- pEPE AUC for the stored original and re-executed p40. Lower ADC is scored as higher risk, and ties receive 0.5 credit. The output includes the paired difference with pEPE-stratified bootstrap percentile 95% CIs, concordance transitions across the 1,456 event versus non-event comparisons, and within-vendor AUC.
-- Crossings of the original cohort median (1,095 µm²/s), with a Wilson CI, direction and workflow state.
-- Paired versus unpaired pEPE rate (Newcombe CI, Fisher exact test). The unpaired counts come from Table S5 cohort totals minus Table S6.
+## Results
 
-Not reproduced: the 95% CIs of the median relative changes, the threshold bootstrap with median re-estimation, region results for the six disagreeing-record examinations (Table S6 marks these "not comparable"), and allocation components.
+- **Agreement by workflow state and across all paired examinations.** The analysis reports p40 change counts with Wilson 95% intervals, direction and size of change, and counts above 5%, 10% and 20%. Bias and the 95% limits of agreement come from the paired log ratios and are reported as percent differences from the stored value. State-specific intervals use the t distribution for bias and the Bland–Altman approximation for the limits. Pooled intervals and the intervals for the within-examination coefficient of variation use 10,000 bootstrap resamples of examinations. The script also reports ICC(A,1), the exact sign test for the different-source pairs, and whole-gland median agreement.
+- **Shifts by type of difference.** The analysis reports the direction and range of shifts for each group and the geometric mean with a 95% t interval for groups of at least five examinations. It compares the b-value and field-of-view groups with the exact two-sided Mann–Whitney test.
+- **Other checks.** The script also reproduces archive verification, overlap of the measurement regions, the paired and unpaired pEPE rates, secondary pEPE discrimination (including within-vendor AUC and ordering transitions), and crossings of the fixed original cohort median of 1,095 µm²/s.
+
+The script covers the reported medians, quartiles and ranges. Bootstrap intervals for medians, the threshold bootstrap with median re-estimation, region overlap from the recovered disagreeing-record maps and allocation of the difference between voxel values and region re-selection require separate analyses.
 
 ## Run
 
-Requires Python 3.10+ with numpy, pandas, scipy and openpyxl. No network access is needed.
+Use Python 3.10 or later with numpy, pandas, scipy and openpyxl.
 
 ```sh
-python reproduce_primary_results.py PATH_TO_Supplementary_file_2.xlsx \
+python reproduce_primary_results.py Supplementary_file_2_Supplementary_Tables_S1-S20.xlsx \
     [--out results.json] [--seed 20260831] [--draws 50000] [--icc-draws 10000]
 ```
 
-The output is aggregate only. No examination-level rows are printed or written. `expected_output.txt` holds a reference run with the default settings.
+The command works from any directory when given paths to the script and workbook. Output is aggregate. `expected_output.txt` records a run with the default settings. The optional JSON includes the computed values and their source labels.
 
-## Comparison rules and exit status
+## Comparison and exit status
 
-- **count**: integers and n/N counts must match exactly.
-- **rounded**: point estimates and deterministic intervals (medians, IQRs, Wilson and Newcombe intervals, AUC, ICC) are rounded half-up to the reported precision and must then match. The IQRs use linear-interpolation quartiles (numpy default, Hyndman–Fan type 7). The reported IQRs do not reproduce under other quartile definitions.
-- **bootstrap, seed-dependent**: bootstrap interval bounds must fall within ±0.01 (AUC and AUC difference) or ±0.03 (ICC) of the reported bound.
+- **Count.** Integers and n/N counts must match exactly.
+- **Rounded.** Point estimates and deterministic intervals must match after half-up rounding to the reported precision. Quartiles use linear interpolation.
+- **Bootstrap.** Interval bounds are compared with a tolerance of ±0.5 percentage points for agreement statistics, ±0.03 for ICC and ±0.01 for AUC and AUC differences. The bounds depend on the seed and number of draws. The AUC intervals use 50,000 pEPE-stratified examination resamples by default. ICC uses 10,000 valid resamples by default.
 
-The script exits with 0 when all count and rounded items match and with 1 otherwise. Bootstrap bounds outside tolerance are flagged but do not change the exit status.
-
-## Bootstrap intervals depend on the seed
-
-The bootstrap intervals depend on the seed, the number of draws and the random generator (numpy `default_rng`). They will not equal the published bounds digit for digit. The AUC intervals use 50,000 pEPE-stratified participant draws. The ICC intervals use 10,000 valid participant draws, as in the manuscript Methods. Point estimates and counts do not depend on the seed.
+The script exits with 0 when all counts and rounded values match and with 1 on a deterministic mismatch. Bounds outside bootstrap tolerance are flagged in the report.

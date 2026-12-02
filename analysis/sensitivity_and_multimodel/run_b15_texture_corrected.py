@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B15. Whole-gland feature agreement (Supplementary Table S7 in revision 2) on the corrected analysis (2026-09-30).
+"""B15. Whole-gland feature agreement (Supplementary Table S7) on the corrected analysis (2026-09-30).
 
 The 12 features come from esr2027_analysis/radiomics_repeatability/run_radiomics_repeatability.py, whose own functions are
 reused unchanged (resample_pair, extract_features, repeatability, seeds and 2,000 bootstrap draws). Steps:

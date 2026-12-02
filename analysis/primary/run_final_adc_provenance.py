@@ -3,7 +3,7 @@
 
 Patient identifiers are used only for local reconciliation. The only retained
 record-level identifiers are one-way domain-separated tokens in the private
-lineage directory. All reviewer-facing outputs are aggregate.
+lineage directory. All public outputs are aggregate.
 """
 # No "from __future__ import annotations": with string annotations the
 # SourceAttributionTotals dataclass fails to build when this file is loaded by

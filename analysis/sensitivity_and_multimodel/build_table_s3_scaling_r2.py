@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Table S3 (revision 2, 2026-09-30): unit and scaling evidence for both processing arms of the 82 pairs.
+"""Supplementary Table S3: unit and scaling evidence for both processing arms of the 82 pairs.
 
 Per examination: the stored DICOM rescale coefficients, RescaleType, any UCUM-coded real-world value mapping (slope, intercept,
 unit), the declared unit normalisation and multiplier, the verification method and result (decoded pixels in every coded

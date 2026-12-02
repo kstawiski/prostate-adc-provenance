@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B16 (2026-09-30). p40 and whole-gland median from the recovered original-route maps of the seven raw-route examinations
 (six disagreeing-record GE examinations and one Philips different-source examination), keyed by pseudonymous token, for the
-revision-2 Supplementary Table S6. Uses the B5 linkage and the p40 rule; the whole-gland median uses the value gate of the
+Supplementary Table S6. Uses the B5 linkage and the p40 rule; the whole-gland median uses the value gate of the
 stored records (finite and above 1 um2/s, integer truncation). Output: private/b16_recovered_values.json (tokens and values)."""
 from __future__ import annotations
 

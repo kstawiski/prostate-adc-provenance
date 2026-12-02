@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Revision 2 (2026-09-30): Supplementary Tables S8 (decomposition by order) and S9 (sensitivity analyses) on the corrected analysis.
+"""Supplementary Tables S8 (decomposition by order) and S9 (sensitivity analyses) on the corrected analysis.
 Corrected inputs from corrected_20260930 (B11), recovered-map results (B5, unchanged), the scaling check with pixel decoding in both
 arms (B13) and a labelled as-executed block from the B12 ledger. No examination-level rows."""
 import csv
@@ -28,7 +28,7 @@ def qd(d, r=0, unit=""):
 
 # ---------------- S9
 d = b3[DS]
-s9 = [["Original region first (Figure 3c)", qd(d["forward_abs_value"]), qd(d["forward_abs_region"]), f"{d['forward_region_dominant']}/18", f"{d['components_oppose_forward']}/18"],
+s9 = [["Original region first", qd(d["forward_abs_value"]), qd(d["forward_abs_region"]), f"{d['forward_region_dominant']}/18", f"{d['components_oppose_forward']}/18"],
       ["Re-executed region first", qd(d["reverse_abs_value"]), qd(d["reverse_abs_region"]), f"{d['reverse_region_dominant']}/18", f"{d['components_oppose_reverse']}/18"],
       ["Average of both orders", qd(d["average_abs_value"], 1), qd(d["average_abs_region"], 1), f"{d['average_region_dominant']}/18", "Not applicable"]]
 with (C / "table_S8_decomposition_by_order_r2.tsv").open("w", newline="") as fh:

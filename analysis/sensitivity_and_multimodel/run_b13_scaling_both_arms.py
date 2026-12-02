@@ -76,7 +76,7 @@ def one(job):
         out["ucum_decoded"] += 1
         a = (raw * rs[0] + rs[1]) * mult
         unit = r[2] or ""
-        to_um = 1e6 if unit.startswith("mm2") else (1e3 if unit.startswith("10-3") else 1.0)
+        to_um = 1e6 if unit.startswith("mm2") else (1e3 if unit.startswith(("10-3", "10*-3")) else 1.0)
         b = (raw * r[0] + r[1]) * to_um
         m = np.isfinite(a) & np.isfinite(b) & (raw != 0)
         if m.any():

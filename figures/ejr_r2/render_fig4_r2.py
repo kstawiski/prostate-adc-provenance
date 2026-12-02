@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 4, revision 2 (2026-09-30): conflicting scaling records in one series, and the two largest paired changes.
+"""Figure 4: conflicting scaling records in one series, and the two largest paired changes.
 
 Row 1. The one re-executed series whose rescale coefficients and coded real-world value mapping disagree: original map
 (another series), the re-executed map with the rescale coefficients, and with the coded mapping (the scale rule), applied

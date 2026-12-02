@@ -90,6 +90,6 @@ def main(argv=None):
     for i,cid in enumerate(ids,1):
         try: results.append(run_case(cid,args.inputs_dir/f'{cid}_t2.nii.gz',MASK_ROOT/rev[cid]/f'{rev[cid]}_comparator_ts_prostate.nii.gz',args.outputs_dir,args.device))
         except Exception as e: results.append({'case_id':cid,'status':'failed','error':f'{type(e).__name__}: {e}'})
-        if i%10==0: (Path('/path/to/PROSTAT...') if False else Path('/path/to/study_v2/delegated_tasks/ms5-fixable-20260922/zonal_crop/MILESTONES.md')).write_text(f'cases_done: {i}\nfailures: {sum(r["status"]=="failed" for r in results)}\n')
+        if i%10==0: Path('/path/to/study_v2/delegated_tasks/ms5-fixable-20260922/zonal_crop/MILESTONES.md').write_text(f'cases_done: {i}\nfailures: {sum(r["status"]=="failed" for r in results)}\n')
     (args.outputs_dir/'run_summary.json').write_text(json.dumps({'cases':results},indent=2)); return 0
 if __name__=='__main__': raise SystemExit(main())

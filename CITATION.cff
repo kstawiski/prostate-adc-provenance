@@ -3,8 +3,8 @@ message: "If you use this code, please cite the article."
 title: "Source-series and scaling discrepancies in stored prostate apparent diffusion coefficient measurements: analysis code"
 type: software
 license: MIT
-version: 1.0.0
-date-released: 2026-10-24
+version: 1.1.0
+date-released: 2026-12-02
 repository-code: "https://github.com/kstawiski/prostate-adc-provenance"
 authors:
   - family-names: Kordzińska-Stawiska
